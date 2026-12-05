@@ -28,20 +28,17 @@ URL_HOST=""
 IDLE_TIMEOUT_MINUTES=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --project-dir)
-      PROJECT_DIR="$2"
-      shift 2
-      ;;
-    --host)
-      BIND_HOST="$2"
-      shift 2
-      ;;
-    --url-host)
-      URL_HOST="$2"
-      shift 2
-      ;;
-    --idle-timeout-minutes)
-      IDLE_TIMEOUT_MINUTES="$2"
+    --project-dir|--host|--url-host|--idle-timeout-minutes)
+      if (( $# < 2 )) || [[ "$2" == --* ]]; then
+        printf '{"error": "%s requires a value"}\n' "$1"
+        exit 1
+      fi
+      case "$1" in
+        --project-dir) PROJECT_DIR="$2" ;;
+        --host) BIND_HOST="$2" ;;
+        --url-host) URL_HOST="$2" ;;
+        --idle-timeout-minutes) IDLE_TIMEOUT_MINUTES="$2" ;;
+      esac
       shift 2
       ;;
     --open)

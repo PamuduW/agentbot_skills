@@ -3,7 +3,7 @@
 Public personal skills for the [Vercel Skills CLI](https://skills.sh/).
 This repository is intentionally a small Skills CLI source repository, not a
 second bootstrap application. `agentbot` owns installation policy and
-registers this repository in `skills.sources.yaml` with `skills: all`.
+registers this repository in `skills.sources.yaml` with an explicit skill list.
 
 ## Published skills
 
@@ -33,7 +33,11 @@ Run the Skills CLI discovery check from the repository root:
 
 ```bash
 npx skills add . --list
+python3 -B -m unittest discover -s tests -v
 ```
+
+The launcher tests use Bash, Node.js and loopback HTTP. They run in disposable
+directories without opening a browser or starting an agent session.
 
 Before publishing a change, also verify the changed skill’s `SKILL.md`,
 metadata, and references together. The repository must contain no credentials,
@@ -46,7 +50,11 @@ The live `agentbot` manifest contains:
 ```yaml
 - id: pamudu-agent-bootstrap-skills
   repo: PamuduW/agentbot_skills
-  skills: all
+  skills:
+    - agent-memory
+    - brainstorming
+    - test-driven-development
+    - co-council
 ```
 
 From the sibling `agentbot` repository, install or refresh the managed

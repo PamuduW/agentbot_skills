@@ -17,6 +17,7 @@ portable across Claude Code, Codex, Cursor CLI, and the Antigravity CLI.
 
 ```bash
 npx skills add . --list
+python3 -B -m unittest discover -s tests -v
 git diff --check
 ```
 
