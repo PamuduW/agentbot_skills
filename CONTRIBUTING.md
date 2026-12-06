@@ -24,6 +24,8 @@ git diff --check
 CI runs the same on every push to `main` and `development`
 (`.github/workflows/validate.yml`), and also checks that each `SKILL.md` names
 its own folder and has a description, and runs `zizmor` over the workflow.
+The separate Workflow syntax check runs actionlint 1.7.12 on workflow changes
+for pull requests and pushes. It complements the existing security check.
 
 Before opening a change, confirm that:
 
