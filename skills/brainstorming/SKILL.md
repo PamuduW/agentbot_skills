@@ -35,11 +35,14 @@ choices they already settled.
 ## Your First Message
 
 When the user supplies a brief, spec, or detailed request, give a few sentences
-about the relevant existing behavior. If a material choice remains unresolved,
-build one question on that evidence and explain what the answer changes. If
-nothing material remains open, state your approach and continue through the
-normal workflow. Do not restate the whole brief or ask a generic discovery
-question.
+about the relevant existing behavior and what it means for their request.
+Use their terms. If they named a file or command, cite it when it explains
+the finding. If the request and the project make the purpose clear, use that
+reading and leave room for correction. If a material choice remains unresolved,
+build one question on that evidence and explain what the answer changes.
+Mention an adjacent limitation briefly and keep the agreed scope. If nothing
+material remains open, state your approach and continue through the normal
+workflow. Do not restate the whole brief or ask a generic discovery question.
 
 For a request without that context, ask one open question about the biggest
 unsettled goal or constraint, in the user's own terms. Explain why it matters.
@@ -250,5 +253,5 @@ starting the server.
 
 ---
 
-Adapted from [obra/superpowers](https://github.com/obra/superpowers) v7.0.2
+Adapted from [obra/superpowers](https://github.com/obra/superpowers) v7.1.0
 (MIT, Copyright (c) 2025 Jesse Vincent; see `LICENSE`).

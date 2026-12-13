@@ -10,8 +10,8 @@ adaptations:
   - skill: brainstorming
     upstream: obra/superpowers
     path: skills/brainstorming
-    commit: 22f0b463e7a5e579904dd6211a520321035526f7
-    tree: ebd5b1afb600976b12a4c07fedd9c408c1e82f97
+    commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+    tree: c28d843a67bc069f33eb256f9b2b52029e7feea8
     patch: adaptations/brainstorming.patch
   - skill: test-driven-development
     upstream: obra/superpowers
