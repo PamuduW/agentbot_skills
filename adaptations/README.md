@@ -36,6 +36,10 @@ Why each adaptation exists:
   document, approach-selection and writing-plan gates for every change. It also
   preserves explicit opt-out and uses plain skill names. User authorization and
   repository workflow still control approvals and publication.
+  The v7.1.0 review adds guidance for grounding findings in the user's terms
+  and inferring purpose from the available context. It brings in the upstream
+  Cursor launcher detection, argument checks, and keyboard controls for the
+  visual companion while retaining the local approval workflow.
 - `test-driven-development`: upstream deletes code written before its test,
   with no exception for code the user already had; this one adds tests around
   existing code and sets aside only a draft written in the task.

@@ -26,7 +26,7 @@ index 0000000..abf0390
 +OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 +SOFTWARE.
 diff --git a/SKILL.md b/SKILL.md
-index 9eb0edc..25f498e 100644
+index 742286a..68a566f 100644
 --- a/SKILL.md
 +++ b/SKILL.md
 @@ -1,6 +1,6 @@
@@ -37,8 +37,14 @@ index 9eb0edc..25f498e 100644
  ---
 
  # Brainstorming
-@@ -23,89 +23,42 @@ why?
+@@ -21,125 +21,47 @@ why?
+
+ - **Everything that matters is in the request** ("make the icon cornflower
    blue"). This is a quick, clear task. Do it, and say what you did.
+-- **A new standalone thing that fits in one file** (a script, a
+-  one-off tool), where anything they left out has an obvious default.
+-  Build it, and say what you built and which defaults you chose.
+-  They'll tell you what to change.
  - **Something non-trivial is missing.** Start the conversation.
 
 -Before you start implementing, you must, in order:
@@ -52,6 +58,12 @@ index 9eb0edc..25f498e 100644
 -If nothing is open when you write your first message and there's one
 -sensible way, steps 1 to 3 happen in that message (see Your First
 -Message).
+-
+-If the whole change fits in a message (the actual lines you'd add or
+-edit, a fix or a tweak), showing it is the design. Show the change, say
+-why this way, and ask for their yes. With their yes, make it, test-first
+-where there's behavior to test. There's no design doc and no plan for a
+-change you showed whole.
 -
 -Two things aren't implementing: a spike they said yes to (see Spike to
 -feel things out), and doing what they asked once they've opted out of
@@ -82,14 +94,26 @@ index 9eb0edc..25f498e 100644
 -  request back in your own words, so they can see whether you've got its
 -  shape: what they want, who it's for, and why, as far as they've said.
 -  Add what you found that bears on it: how the relevant parts work today
--  and what the change would touch. If you found something they may not
+-  and what the change would touch. Give each finding as what it means
+-  for what they asked; name each part the way their message does. If
+-  their message used the code's own terms (a file, a function, a
+-  command, a ticket), where the finding comes from (the file and the
+-  function or setting) goes after it in parentheses. If their message
+-  has none, name the part as they'd see it (the login page, the list of
+-  books), with no file or code names. If you found something they may not
 -  have considered that would change what they're asking for or how it
 -  has to be built, like a constraint, a conflict, or a cheaper path, say
--  so plainly. How to build it comes later, once you understand what they
+-  so plainly. If it means their request can't do what they want it for,
+-  that's your question. If it's a limit of what they asked for, or a way
+-  it could go further, it's a note: one line, and their scope stands.
+-  How to build it comes later, once you understand what they
 -  want (see Lay out the approaches). End with one line inviting
--  corrections. Then, if they haven't told you why they want it, even if
--  you can guess, ask about that: one open question in their own terms,
--  with nothing to pick from. If they have told you, and their request
+-  corrections. Then, if they haven't told you why they want it and the
+-  request and the project make it plain, say what you take it to be for
+-  in a line that starts "I think", as your reading they can correct. If you can't tell from
+-  either, ask: one question in their own terms about the part you can't
+-  see from where you are. Once the why is on the table, theirs or your
+-  reading, and their request
 -  and the project leave open something whose answer would change what
 -  gets built, ask about the one that would change it most; when its
 -  choices can be named, sketch each concretely, with what it trades off
@@ -99,8 +123,12 @@ index 9eb0edc..25f498e 100644
 -  to approve it. Their approval covers the approach and the design: write
 -  the short design doc as approved and go on to the plan.
 -  Specs are often incomplete, so confirm before you build on one.
--- **They haven't:** one open question, in their own terms, about the
--  biggest thing their request leaves unsettled. Say why you're asking:
+-- **They haven't:** if there's a project to read, what you find usually
+-  turns a loose request into specific decisions: say what you found and
+-  carry on as above. When what's unsettled is something only they know,
+-  like who gets a say or who it's for, ask for the one or two facts
+-  your design turns on, by name and in their own terms. Say why you're
+-  asking:
 -  what the answer would change about what you build. For "a website for
 -  my bakery": "If it's mostly for people deciding whether to stop by,
 -  I'd lead with hours and what's in the case today; taking orders is a
@@ -111,20 +139,31 @@ index 9eb0edc..25f498e 100644
 -
 -- **They asked for it** (by name, by invoking it, or by asking for a
 -  design discussion): end there. They want this conversation.
--- **They didn't:** they may not want a conversation at all. End with a
--  light, one-line offer to just get going instead, like
--  "Or if you'd rather I just dive in, say so." If they take you up on
--  it, this skill is done: state any significant how-it-gets-made choice
--  (platform, language, medium) in one plain line, then do what they
--  asked through the normal workflow.
+-- **They didn't:** they may not want a conversation at all. After your
+-  question, end with the design you'd build if it were your call, so
+-  they can take it whole: "If I were designing this myself, I would..."
+-  then the design as they'd meet it: what they'd see and do (the page,
+-  the command, the email) and the rules that matter, in up to 200-300
+-  words on top of the rest of the message. If they've talked about how
+-  it gets made, include your calls on that; otherwise leave the how
+-  out. Then "If that
+-  sounds right, say so and I'll run with it." If they say so, that's
+-  their approval of the approach and the design: write the short design
+-  doc as you stated it and go on to the plan. If they tell you instead
+-  to skip the questions or just build it, this skill is done: state any
+-  significant how-it-gets-made choice (platform, language, medium) in
+-  one plain line, then do what they asked through the normal workflow.
 -
 -That's the whole message.
 +When the user supplies a brief, spec, or detailed request, give a few sentences
-+about the relevant existing behavior. If a material choice remains unresolved,
-+build one question on that evidence and explain what the answer changes. If
-+nothing material remains open, state your approach and continue through the
-+normal workflow. Do not restate the whole brief or ask a generic discovery
-+question.
++about the relevant existing behavior and what it means for their request.
++Use their terms. If they named a file or command, cite it when it explains
++the finding. If the request and the project make the purpose clear, use that
++reading and leave room for correction. If a material choice remains unresolved,
++build one question on that evidence and explain what the answer changes.
++Mention an adjacent limitation briefly and keep the agreed scope. If nothing
++material remains open, state your approach and continue through the normal
++workflow. Do not restate the whole brief or ask a generic discovery question.
 +
 +For a request without that context, ask one open question about the biggest
 +unsettled goal or constraint, in the user's own terms. Explain why it matters.
@@ -152,7 +191,7 @@ index 9eb0edc..25f498e 100644
 
  Be clear and concise. Lead with what matters. Avoid jargon. When you
  report what you found, give them the most important findings and offer
-@@ -139,32 +92,23 @@ out as questions:
+@@ -173,32 +95,23 @@ out as questions:
  - current state: what exists now, what they've tried
  - the details they care about
 
@@ -202,7 +241,7 @@ index 9eb0edc..25f498e 100644
 
  **Show, don't tell.** Whenever seeing would help more than reading,
  sketch it in text: a few lines of what they'd see. Offer the visual
-@@ -195,9 +139,8 @@ behaves), describe that part back in about 200-300 words, then return to
+@@ -229,9 +142,8 @@ behaves), describe that part back in about 200-300 words, then return to
  questions about the next part. Playback and questions alternate through
  the whole conversation; the last chunk covers whatever is left.
 
@@ -214,20 +253,21 @@ index 9eb0edc..25f498e 100644
 
  Before you send a chunk, check it: does it describe something they'll
  look at, like a page, a screen, a schedule, or a printout? If so, put a
-@@ -208,18 +151,14 @@ message. Once they've accepted, put a mockup next to the description.
+@@ -242,19 +154,14 @@ message. Once they've accepted, put a mockup next to the description.
 
  ## Size the Work
 
 -Once you understand what they want and they've picked an approach, say
 -how big the work is in plain words. They can override it.
--
--| Size | The design doc |
--|------|----------------|
--| A small change | a short one: what you already covered together, written down |
--| A project | the full written design (below) |
 +Once you understand what they want, pick a size and say it in plain
 +words. They can override it.
 
+-| Size | The design doc |
+-|------|----------------|
+-| A change you showed whole | none: the change as shown is the design |
+-| A small change | a short one: what you already covered together, written down |
+-| A project | the full written design (below) |
+-
 -Short or full, the design doc has an **Approaches** part: the two or
 -three ways you considered building it, what each trades off, which one
 -they picked, and why. They pick in the conversation, before you write
@@ -240,7 +280,7 @@ index 9eb0edc..25f498e 100644
 
  If it grows mid-task, stop, say so, and step up a size.
 
-@@ -228,26 +167,21 @@ order, and brainstorm them one at a time.
+@@ -263,28 +170,21 @@ order, and brainstorm them one at a time.
 
  ## The Written Design
 
@@ -261,7 +301,10 @@ index 9eb0edc..25f498e 100644
 -builder check.
 -
  **Where it goes:** in a software repo,
- `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
+-`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed by path
+-so nothing else already staged goes in with it:
+-`git add -- "<path>" && git commit -m "<message>" -- "<path>"`.
++`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
  Otherwise, pick a sensible place and say where. Your human partner's
  preferences override both.
 
@@ -270,18 +313,19 @@ index 9eb0edc..25f498e 100644
  `builder-check-prompt.md` in this directory. When you tell your human
  partner you're writing it up, say a reviewer will read it first and you
  may come back once with a few questions. Don't hand over the document
-@@ -267,8 +201,8 @@ round of questions the check produces. Without a subagent tool, read the
+@@ -304,9 +204,8 @@ round of questions the check produces. Without a subagent tool, read the
  document as that builder yourself.
 
  <HARD-GATE>
--Nothing gets built until your human partner approves the design doc:
--the short one for a small change, the full one for a project.
+-Nothing gets built until your human partner approves the design: the
+-change itself when you showed it whole, the short design doc for a small
+-change, the full one for a project.
 +Nothing gets built until your human partner approves the full
 +description: in chat for a small change, the document for a project.
  Building includes writing product code, scaffolding, installing
  dependencies, creating projects, and invoking an implementation skill.
  Reading and exploring are fine.
-@@ -278,19 +212,18 @@ and the gate goes with it. A spike they said yes to may be built; it
+@@ -316,20 +215,18 @@ and the gate goes with it. A spike they said yes to may be built; it
  stays labeled throwaway, and keeping what it produced is a new request
  that comes back through this gate.
 
@@ -298,6 +342,7 @@ index 9eb0edc..25f498e 100644
 -| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
 +| "I'll offer a menu before I know why" | Get their intent in their own words first; then compare concrete choices. |
  | "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
+-| "They may need more than they asked for" | They told you what they want. Note the limit in a line and build what they asked. |
 -| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
  | "I should explain the process first" | Ask your question. The process shows itself. |
 -| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
@@ -305,12 +350,12 @@ index 9eb0edc..25f498e 100644
  | "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
 
  ## Visual Companion
-@@ -314,3 +247,8 @@ question about a UI topic isn't automatically a visual question.
+@@ -353,3 +250,8 @@ question about a UI topic isn't automatically a visual question.
 
  If they accept, read `visual-companion.md` in this directory before
  starting the server.
 +
 +---
 +
-+Adapted from [obra/superpowers](https://github.com/obra/superpowers) v7.0.2
++Adapted from [obra/superpowers](https://github.com/obra/superpowers) v7.1.0
 +(MIT, Copyright (c) 2025 Jesse Vincent; see `LICENSE`).

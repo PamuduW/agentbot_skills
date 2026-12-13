@@ -61,14 +61,14 @@ class BrainstormingServerTests(unittest.TestCase):
                 self.assertFalse(self.project.exists())
                 self.assertFalse((self.root / "--open").exists())
 
-    def start_foreground(self, **overrides):
+    def start_server(self, *options, **overrides):
         log = (self.root / "server.log").open("w+")
         self.addCleanup(log.close)
         process = subprocess.Popen(
             START + [
                 "--project-dir", str(self.project),
                 "--host", "127.0.0.1", "--url-host", "localhost",
-                "--idle-timeout-minutes", "1", "--foreground",
+                "--idle-timeout-minutes", "1", *options,
             ],
             env=self.env | overrides, stdout=log, stderr=subprocess.STDOUT,
             start_new_session=True,
@@ -94,7 +94,7 @@ class BrainstormingServerTests(unittest.TestCase):
         self.fail("launcher did not publish startup information within five seconds")
 
     def test_foreground_launcher_serves_authenticated_content_and_stops(self):
-        process, _ = self.start_foreground()
+        process, _ = self.start_server("--foreground")
         info, startup = self.wait_for_start(process)
         self.assertEqual("server-started", startup["type"])
         self.assertEqual("127.0.0.1", startup["host"])
@@ -137,11 +137,17 @@ class BrainstormingServerTests(unittest.TestCase):
         with socket.socket() as reserved:
             reserved.bind(("127.0.0.1", 0))
             reserved.listen()
-            process, log = self.start_foreground(BRAINSTORM_PORT=str(reserved.getsockname()[1]))
+            process, log = self.start_server("--foreground", BRAINSTORM_PORT=str(reserved.getsockname()[1]))
             self.assertEqual(1, process.wait(timeout=5))
         log.seek(0)
         self.assertIn("failed to bind", log.read())
         self.assertEqual([], list(self.project.glob(".superpowers/brainstorm/*/state/server-info")))
+
+    def test_cursor_agent_keeps_the_launcher_in_the_foreground(self):
+        process, _ = self.start_server(CURSOR_EXTENSION_HOST_ROLE="agent-exec")
+        info, _ = self.wait_for_start(process)
+        self.assertIsNone(process.poll())
+        self.assertFalse((info.parent / "server.log").exists())
 
     def test_stop_refuses_pid_from_another_process(self):
         state = self.project / "state"
