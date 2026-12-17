@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shell and YAML checks"
+  short_description: "Check selected scripts and YAML files without running them"
+  default_prompt: "Use $shell-yaml-check to check my selected shell scripts and YAML files before commit."
