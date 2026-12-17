@@ -14,6 +14,7 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 | `co-council` | Run a bounded Luna-only Codex subagent council with enforced routing, parent-owned synthesis, and quota guardrails. |
 | `pipeline-triage` | Read-only CI triage from a GitLab pipeline, job or merge request link, or a pasted log from any CI: reads jobs, logs and the code at the pipeline's commit, and answers with the cause and a proposed fix that is never applied. |
 | `test-driven-development` | Red-green-refactor, where code the user already had gets tests added rather than being deleted. Adapted from obra/superpowers (MIT). |
+| `ticket-brief` | Summarise a Jira issue or Confluence page, distinguish requirements from proposals and check linked GitLab evidence on request. Read-only, with an offline target resolver. |
 
 Each published skill follows the Skills CLI layout:
 
@@ -58,6 +59,7 @@ The matching `agentbot` manifest entry is:
     - test-driven-development
     - co-council
     - pipeline-triage
+    - ticket-brief
 ```
 
 From the sibling `agentbot` repository, install or refresh the managed
