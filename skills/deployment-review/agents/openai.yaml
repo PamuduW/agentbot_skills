@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deployment review"
+  short_description: "Trace image digests and review deployment changes offline"
+  default_prompt: "Use $deployment-review to check the intended image and deployment risks from my selected files."
