@@ -12,6 +12,7 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 | `agent-memory` | Recall bounded memory, capture useful small facts, retry pending delivery with stable event IDs, and propose core memory; approval stays with the human. |
 | `brainstorming` | Ask only about unresolved goals or constraints, respect settled choices, and use text sketches; preserve the normal sizing/approval workflow. Adapted from obra/superpowers (MIT). |
 | `co-council` | Run a bounded Luna-only Codex subagent council with enforced routing, parent-owned synthesis, and quota guardrails. |
+| `pipeline-triage` | Read-only CI triage from a GitLab pipeline, job or merge request link, or a pasted log from any CI: reads jobs, logs and the code at the pipeline's commit, and answers with the cause and a proposed fix that is never applied. |
 | `test-driven-development` | Red-green-refactor, where code the user already had gets tests added rather than being deleted. Adapted from obra/superpowers (MIT). |
 
 Each published skill follows the Skills CLI layout:
