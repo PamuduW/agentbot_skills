@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -93,6 +94,45 @@ class UnsupportedLinkTests(unittest.TestCase):
 
 
 class MessageTests(unittest.TestCase):
+    def test_invalid_link_does_not_hide_next_job(self):
+        valid = "https://gitlab.example.com/a/b/-/jobs/8"
+        for bad in ("https://[broken", "https:///a/b/-/jobs/7", valid + "0" * 5000,
+                    valid.replace("/8", "/0"), valid.replace("/a/", "/%2e%2e/"),
+                    valid.replace("/b/", "/b%0a/"), valid.replace("gitlab", "user@gitlab")):
+            with self.subTest(prefix=bad[:50]):
+                first, second = classify_link.links(bad + " " + valid)
+                self.assertEqual(first["kind"], "unknown")
+                self.assertEqual(second["job_id"], 8)
+
+    def test_cli_only_routes_gitlab_ids_on_the_configured_origin(self):
+        message = " ".join(f"{origin}/a/b/-/jobs/7" for origin in (
+            "https://ci.example.org", "https://ci.example.org.evil.example",
+            "http://ci.example.org", "https://ci.example.org:bad",
+            "https://ci.example.org:443", "https://ci.example.org:8443",
+            "https://ci.example.org:0"))
+        result = subprocess.run(
+            [sys.executable, "-I", str(SCRIPT)], input=message, capture_output=True,
+            text=True, check=True, env={**os.environ, "GITLAB_MCP_ORIGIN": "https://ci.example.org"},
+        )
+        self.assertEqual([item.get("job_id") for item in json.loads(result.stdout)],
+                         [7, None, None, None, 7, None, None])
+
+    def test_configured_port_and_invalid_origin(self):
+        job = "https://ci.example.org:8443/a/b/-/jobs/7"
+        self.assertEqual(classify_link.links(job, "https://CI.example.org:8443/")[0]["job_id"], 7)
+        for origin in ("https://ci.example.org", "https://[broken", "https://ci.example.org:8443/path"):
+            with self.subTest(origin=origin):
+                self.assertEqual(classify_link.links(job, origin)[0]["kind"], "unknown")
+
+    def test_default_cli_origin_does_not_accept_an_arbitrary_host(self):
+        result = subprocess.run(
+            [sys.executable, "-I", str(SCRIPT)],
+            input="https://gitlab.com/a/b/-/pipelines/8 https://other.example.org/a/b/-/jobs/7",
+            capture_output=True, text=True, check=True, env={},
+        )
+        self.assertEqual([item["kind"] for item in json.loads(result.stdout)],
+                         ["gitlab_pipeline", "unknown"])
+
     def test_several_links_and_trailing_punctuation(self):
         message = (
             "why did (https://gitlab.example.com/a/b/-/pipelines/1) fail? "
@@ -109,6 +149,7 @@ class MessageTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-I", str(SCRIPT)],
             input="https://gitlab.example.com/a/b/-/jobs/8 why?", capture_output=True, text=True, check=True,
+            env={**os.environ, "GITLAB_MCP_ORIGIN": "https://gitlab.example.com"},
         )
         self.assertEqual(json.loads(result.stdout)[0]["job_id"], 8)
 

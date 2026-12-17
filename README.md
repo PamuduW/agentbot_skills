@@ -20,6 +20,7 @@ Each published skill follows the Skills CLI layout:
 ```text
 skills/<skill-name>/
 ├── SKILL.md
+├── scripts/             # optional local helpers
 ├── agents/              # optional agent-surface metadata
 └── references/          # optional supporting material
 ```
@@ -46,7 +47,7 @@ machine-specific paths, generated lockfiles, or copied upstream skill trees.
 
 ## Installation through Agentbot
 
-The live `agentbot` manifest contains:
+The matching `agentbot` manifest entry is:
 
 ```yaml
 - id: pamudu-agent-bootstrap-skills
@@ -56,6 +57,7 @@ The live `agentbot` manifest contains:
     - brainstorming
     - test-driven-development
     - co-council
+    - pipeline-triage
 ```
 
 From the sibling `agentbot` repository, install or refresh the managed
