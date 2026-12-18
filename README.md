@@ -9,7 +9,7 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 
 | Skill | Purpose |
 |-------|---------|
-| `agent-memory` | Recall bounded memory, capture useful small facts, retry pending delivery with stable event IDs, and propose core memory; approval stays with the human. |
+| `agent-memory` | Capture searchable facts with precise titles and identifiers. Check what each record supports before answering. Retry pending writes with stable event IDs and leave core approval to the user. |
 | `brainstorming` | Ask only about unresolved goals or constraints, respect settled choices, and use text sketches; preserve the normal sizing/approval workflow. Adapted from obra/superpowers (MIT). |
 | `cloud-coach` | Practise Kubernetes, EKS and optional GKE incidents with adaptive questions and local spaced review. |
 | `co-council` | Run a bounded Luna-only Codex subagent council with enforced routing, parent-owned synthesis, and quota guardrails. |
@@ -45,6 +45,17 @@ python3 -B -m unittest discover -s tests -v
 
 The launcher tests use Bash, Node.js and loopback HTTP. They run in disposable
 directories without opening a browser or starting an agent session.
+
+For `agent-memory` changes, run these dry runs with synthetic data and no
+live memory access.
+
+- Ask how often a queued job retries. Supply a record saying that outbound
+  HTTP calls retry four times. The job retry count should remain unknown.
+- Simulate a staging upload that passed after raising `ARTIFACT_MAX_MB` from
+  10 to 30, plus a suspected storage outage. Check that the draft names the
+  symptom, preserves the exact key and values, and omits the speculation.
+- Simulate a personal preference with a queued receipt. Expect pending
+  delivery. Give the proposal path only after a committed receipt.
 
 Before publishing a change, also verify the changed skill’s `SKILL.md`,
 metadata, and references together. The repository must contain no credentials,

@@ -47,6 +47,15 @@ agentbot memory show PATH --json              # 3. one full record, only when ne
 Headers carry title, type, tags, date, and path; decide from them before
 opening a record. Filter the index with `--type`, `--tag`, or `--project`.
 
+Check what the user actually asked for. A high rank, matching title or shared
+tag only identifies a candidate. Confirm the specific claim in the brief,
+excerpt or full record, including the relevant project, environment and date.
+For example, a staging probe interval cannot establish a production timeout.
+If the excerpt is incomplete, open the promising record. If the first search
+misses, try a distinctive identifier or a different phrase within the same
+scope. Report what the evidence supports and say which details remain unknown.
+Verify current state separately when the question calls for it.
+
 Run these from the repository you are working in: the current project is
 detected from its Git origin. Pass `--project SLUG` only if the user names
 another project, and `--cross-project` only when asked. Cite records by
@@ -61,19 +70,28 @@ trusting a server is a separate operator action.
 
 ## Capture and recovery
 
+Give each fact a short title naming the component and the specific behavior,
+decision or symptom someone would search for. Include a familiar alternative
+term only if it fits naturally. In the body, keep the verified scope, evidence
+and exact non-sensitive command, configuration key or error identifier when
+useful. Use tags sparingly for recurring filters. Avoid generic keywords,
+synonym lists and repeated identifiers.
+
 For each new extracted fact, generate one event UUID and retain it with the same
 client, target and payload across retries. Use the current client name:
 `claude`, `codex`, `cursor` or `antigravity`.
 
 ```bash
 agentbot memory capture --event-id UUID --client codex --target project \
-  --kind lesson --title "Verified workaround" --stdin --json <<'EOF'
-The verified symptom, the working remedy, and when it applies.
+  --kind lesson --title "Helm staging rollout timed out waiting for readiness" --stdin --json <<'EOF'
+In staging, the pod became ready after six minutes. The same chart passed
+with `helm upgrade demo ./chart --wait --timeout 8m` on the next run.
 EOF
 ```
 
-Use `--target proposal` for personal/global facts; these remain drafts for human
-approval. With approved MCP tools, `memory_capture` provides the same validated
+Use `--target proposal --kind preference` for a personal preference. Proposal
+captures default to global scope and remain drafts for human approval.
+With approved MCP tools, `memory_capture` provides the same validated
 receipt path. Assign different UUIDs to different facts; retry an uncertain or
 timed-out capture with its original UUID and exact payload, not a new add.
 
@@ -136,9 +154,9 @@ EOF
 agentbot memory project promote PATH [--scope global]   # a project lesson that holds everywhere
 ```
 
-Tell the user the proposal path and that it awaits their approval: they run
-`agentbot memory review` in their own terminal, which shows each proposal and
-asks approve, reject, skip, or stop.
+For a queued proposal, report pending delivery and retain its queue ID.
+Once the proposal is committed, give the user its path and explain that
+they can review it with `agentbot memory review` in their own terminal.
 
 ## Conflicts
 
