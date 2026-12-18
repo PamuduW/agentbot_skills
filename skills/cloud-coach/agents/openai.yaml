@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cloud Coach"
+  short_description: "Practise Kubernetes, EKS and GKE with spaced review"
+  default_prompt: "Use $cloud-coach for one due exercise. Let me try before giving hints."
