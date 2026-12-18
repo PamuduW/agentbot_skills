@@ -1,0 +1,27 @@
+{
+  "ports": [
+    "A ready pod answers HTTP on 8080. The Service accepts traffic on 80 and points at 9000. Its ready endpoint refuses connections. What would you change and how would you verify recovery?",
+    "A Helm override changes service.port from 8080 to 9000. Both port and targetPort use that value. The server still binds 8080. How can you support clients on both ports during migration?",
+    "Only half of requests fail after a rollout. The Service uses a numeric targetPort of 8080. Old pods listen on 8080 and new pods on 9090. Each declares its own listener as http and passes its own probe. How would you prove the fault and repair routing during coexistence?"
+  ],
+  "selectors": [
+    "A Service selects app=other. The only pod has app=lab, is ready and responds directly. There are no endpoints. What change restores traffic?",
+    "The Service selects app=lab and track=stable. Pods have app=lab and track=blue or track=green. Only green should receive traffic. How would you fix and test the selection?",
+    "After adding a canary, stable traffic sometimes returns a new API shape. Both Services select app=lab. Pods have distinct track labels. Propose a low-risk change and prove both routes are isolated."
+  ],
+  "readiness": [
+    "An upgrade leaves one old pod ready and one new pod running but unready. The new readiness request returns 404 on /missing. The app serves /health. Why can clients still succeed?",
+    "A new pod is running with zero restarts. Liveness succeeds but readiness gets 503 from a dependency check. The rollout has maxUnavailable 0 and maxSurge 1. What evidence identifies the blocked step?",
+    "Every pod restarts when a shared database is unavailable. Liveness and readiness both check that database. Design a safer probe split, a failure test and a rollback signal."
+  ],
+  "eks": [
+    "An EKS managed EC2 node pulls a private ECR image. The app uses EKS Pod Identity and gets AccessDenied reading one S3 report. Which two principals should you distinguish?",
+    "A deployment moved from namespace blue to green and kept the same Kubernetes service account name. The EKS Pod Identity association still names blue. What would you verify before changing S3 policy?",
+    "The intended EKS workload role can read one S3 object. A second pod without that association can also read it. Determine how to identify the actual caller and test for unintended node credentials without printing credentials."
+  ],
+  "gke": [
+    "GKE Standard pulls a private Artifact Registry image using its node identity. The app uses Workload Identity Federation and gets a Cloud Storage 403. What does the successful pull prove?",
+    "A workload uses direct federation. Its Kubernetes service account moved namespaces but the bucket policy still names the old namespace. How would you isolate and repair the denial?",
+    "Two GKE clusters share a workload identity pool and use identical namespaces and Kubernetes service account names. A resource grant unexpectedly covers both. How would you demonstrate and reduce that exposure?"
+  ]
+}
