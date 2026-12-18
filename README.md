@@ -14,6 +14,7 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 | `cloud-coach` | Practise Kubernetes, EKS and optional GKE incidents with adaptive questions and local spaced review. |
 | `co-council` | Run a bounded Luna-only Codex subagent council with enforced routing, parent-owned synthesis, and quota guardrails. |
 | `deployment-review` | Compare image references and platform digests, trace deployment changes and explain rollback from local evidence. |
+| `formatted-copy` | Use `jira copy` or `conf copy` in chat to copy the previous answer from WSL to Windows. Supports rich tables, Markdown and Excel cells. Requires Agentbot copy. |
 | `pipeline-triage` | Read-only CI triage from a GitLab pipeline, job or merge request link, or a pasted log from any CI: reads jobs, logs and the code at the pipeline's commit, and answers with the cause and a proposed fix that is never applied. |
 | `shell-yaml-check` | Check selected shell scripts and YAML offline with ShellCheck, YAML parsing and duplicate-key detection. |
 | `test-driven-development` | Red-green-refactor, where code the user already had gets tests added rather than being deleted. Adapted from obra/superpowers (MIT). |
@@ -66,6 +67,7 @@ The matching `agentbot` manifest entry is:
     - shell-yaml-check
     - deployment-review
     - cloud-coach
+    - formatted-copy
 ```
 
 From the sibling `agentbot` repository, install or refresh the managed
