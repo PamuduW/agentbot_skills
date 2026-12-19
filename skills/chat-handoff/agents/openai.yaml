@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chat Handoff"
+  short_description: "Prepare a chat summary or resume from a reviewed one"
+  default_prompt: "Use $chat-handoff to prepare a concise handoff in this chat without writing files."

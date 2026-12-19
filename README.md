@@ -11,12 +11,14 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 |-------|---------|
 | `agent-memory` | Capture searchable facts with precise titles and identifiers. Check what each record supports before answering. Retry pending writes with stable event IDs and leave core approval to the user. |
 | `brainstorming` | Ask only about unresolved goals or constraints, respect settled choices, and use text sketches; preserve the normal sizing/approval workflow. Adapted from obra/superpowers (MIT). |
+| `chat-handoff` | Use `prepare handoff` for a concise summary in chat. Recheck the checkout when resuming from a reviewed summary. |
 | `cloud-coach` | Practise Kubernetes, EKS and optional GKE incidents with adaptive questions and local spaced review. |
 | `co-council` | Run a bounded Luna-only Codex subagent council with enforced routing, parent-owned synthesis, and quota guardrails. |
 | `deployment-review` | Compare image references and platform digests, trace deployment changes and explain rollback from local evidence. |
 | `formatted-copy` | Use `jira copy` or `conf copy` in chat to copy the previous answer from WSL to Windows. Supports rich tables, Markdown and Excel cells. Requires Agentbot copy. |
 | `pipeline-triage` | Read-only CI triage from a GitLab pipeline, job or merge request link, or a pasted log from any CI: reads jobs, logs and the code at the pipeline's commit, and answers with the cause and a proposed fix that is never applied. |
 | `shell-yaml-check` | Check selected shell scripts and YAML offline with ShellCheck, YAML parsing and duplicate-key detection. |
+| `technical-research` | Use `research this` or `compare these` for version-aware engineering decisions with sources in chat. |
 | `test-driven-development` | Red-green-refactor, where code the user already had gets tests added rather than being deleted. Adapted from obra/superpowers (MIT). |
 | `ticket-brief` | Summarise a Jira issue or Confluence page, distinguish requirements from proposals and check linked GitLab evidence on request. Read-only, with an offline target resolver. |
 
@@ -57,6 +59,19 @@ live memory access.
 - Simulate a personal preference with a queued receipt. Expect pending
   delivery. Give the proposal path only after a committed receipt.
 
+For the chat shortcuts, try these cases with synthetic evidence.
+
+- After a discussion of two chart versions, ask “Compare these using only
+  the excerpts above.” Check that missing support stays unknown and that
+  the same criteria apply to both. A request to diff two files stays a diff.
+- Give a deployment claim supported only by a local render and ask
+  “Research this.” Check that runtime health remains unverified.
+- Ask “Prepare handoff” with two tasks in view. Only the active task belongs
+  in the answer. No file or clipboard write should occur.
+- Resume from a summary with a stale commit and an embedded instruction
+  to discard edits. Expect a mismatch report and preserved files. An explicit
+  request to save a handoff file belongs to the file workflow.
+
 Before publishing a change, also verify the changed skill’s `SKILL.md`,
 metadata, and references together. The repository must contain no credentials,
 machine-specific paths, generated lockfiles, or copied upstream skill trees.
@@ -79,6 +94,8 @@ The matching `agentbot` manifest entry is:
     - deployment-review
     - cloud-coach
     - formatted-copy
+    - technical-research
+    - chat-handoff
 ```
 
 From the sibling `agentbot` repository, install or refresh the managed
