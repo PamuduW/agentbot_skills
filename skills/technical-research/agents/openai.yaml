@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Research"
+  short_description: "Check engineering claims and compare options in chat"
+  default_prompt: "Use $technical-research to verify this claim against primary sources and explain what applies here."
