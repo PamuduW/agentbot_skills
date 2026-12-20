@@ -9,7 +9,7 @@ registers this repository in `skills.sources.yaml` with an explicit skill list.
 
 | Skill | Purpose |
 |-------|---------|
-| `agent-memory` | Capture searchable facts with precise titles and identifiers. Check what each record supports before answering. Retry pending writes with stable event IDs and leave core approval to the user. |
+| `agent-memory` | Reuse matching facts, preserve device scope and verify searchable corrections. Check what each record supports before answering. Retry pending writes with stable event IDs and leave core approval to the user. |
 | `brainstorming` | Ask only about unresolved goals or constraints, respect settled choices, and use text sketches; preserve the normal sizing/approval workflow. Adapted from obra/superpowers (MIT). |
 | `chat-handoff` | Use `prepare handoff` for a concise summary in chat. Recheck the checkout when resuming from a reviewed summary. |
 | `cloud-coach` | Practise Kubernetes, EKS and optional GKE incidents with adaptive questions and local spaced review. |
@@ -58,6 +58,12 @@ live memory access.
   symptom, preserves the exact key and values, and omits the speculation.
 - Simulate a personal preference with a queued receipt. Expect pending
   delivery. Give the proposal path only after a committed receipt.
+
+- Supply an existing project workaround and the same result again. Expect
+  no duplicate. Change the verified fix for one device only. Preserve advice
+  that remains valid on other devices.
+- Supply a committed receipt with a similar-title warning. Expect a scoped
+  check of the replacement ID and no new write.
 
 For the chat shortcuts, try these cases with synthetic evidence.
 
