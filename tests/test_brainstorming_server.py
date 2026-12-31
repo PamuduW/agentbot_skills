@@ -133,6 +133,43 @@ class BrainstormingServerTests(unittest.TestCase):
         process.wait(timeout=5)
         self.assertFalse(info.exists())
 
+    def test_background_server_outlives_the_launcher_and_stops(self):
+        result = subprocess.run(
+            START + ["--background", "--project-dir", str(self.project), "--idle-timeout-minutes", "1"],
+            env=self.env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        startup = json.loads(result.stdout)
+        session_dir = Path(startup["screen_dir"]).parent
+        pid = int((session_dir / "state/server.pid").read_text())
+
+        def alive():
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return False
+            return True
+
+        self.addCleanup(lambda: alive() and os.kill(pid, signal.SIGKILL))
+        (Path(startup["screen_dir"]) / "screen.html").write_text("<h2>drawn here</h2>")
+        connection = http.client.HTTPConnection("127.0.0.1", startup["port"], timeout=3)
+        self.addCleanup(connection.close)
+        connection.request("GET", "/?" + urlsplit(startup["url"]).query)
+        response = connection.getresponse()
+        response.read()
+        cookie = response.getheader("Set-Cookie").split(";", 1)[0]
+        connection.request("GET", "/", headers={"Cookie": cookie})
+        self.assertIn(b"drawn here", connection.getresponse().read())
+        connection.close()
+
+        stopped = subprocess.run(STOP + [str(session_dir)], env=self.env,
+                                 capture_output=True, text=True, timeout=10)
+        self.assertEqual("stopped", json.loads(stopped.stdout)["status"], stopped.stderr)
+        deadline = time.monotonic() + 3
+        while alive() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertFalse(alive())
+
     def test_foreground_launcher_reports_failed_bind(self):
         with socket.socket() as reserved:
             reserved.bind(("127.0.0.1", 0))

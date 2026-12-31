@@ -70,5 +70,7 @@ Report success only after exit zero from the actual copy. Tell the user
 to paste with Ctrl+V and check the result before submitting. The receiving
 editor decides which formatting survives. On missing Agentbot, unavailable
 interop or blocked clipboard access, say the copy was not confirmed. Offer a
-clean Markdown block or the exact local retry command. Never silently switch
+clean Markdown block or the exact local retry command. On macOS the command
+refuses and changes nothing, because it cannot write the Mac clipboard yet.
+Say so and offer the Markdown block; a retry will not help. Never silently switch
 to a plain-text clipboard write or a direct service integration.

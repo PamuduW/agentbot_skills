@@ -8,6 +8,10 @@ import sys
 
 MAX_BYTES = 512 * 1024
 MAX_FINDINGS = 20
+# Fixed folders, never the caller's PATH. Homebrew has its own on Apple Silicon.
+TOOL_PATH = os.defpath + ":/usr/local/bin" + (
+    ":/opt/homebrew/bin" if sys.platform == "darwin" else ""
+)
 
 
 def report(findings):
@@ -23,7 +27,7 @@ def blocked(reason):
 
 
 def shell_check(data):
-    tool = shutil.which("shellcheck", path=os.defpath + ":/usr/local/bin")
+    tool = shutil.which("shellcheck", path=TOOL_PATH)
     if not tool:
         return blocked("shellcheck_missing")
     try:
