@@ -1,4 +1,4 @@
 interface:
   display_name: "Formatted Copy"
-  short_description: "Copy clean comments and rich tables from WSL to Windows"
+  short_description: "Copy clean comments and rich tables to Windows or a Mac"
   default_prompt: "Use $formatted-copy for this request — jira copy"
