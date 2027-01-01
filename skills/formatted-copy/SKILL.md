@@ -1,6 +1,6 @@
 ---
 name: formatted-copy
-description: Copy a requested draft, file or previous response to the Windows clipboard from WSL. Recognise standalone chat shortcuts "jira copy", "confluence copy" and "conf copy". Also supports Teams, Outlook, Word, Excel, GitLab, Bitbucket, Obsidian and AI chat. Drafting alone never authorises a copy.
+description: Copy a requested draft, file or previous response to the Windows clipboard from WSL or to the Mac clipboard. Recognise standalone chat shortcuts "jira copy", "confluence copy" and "conf copy". Also supports Teams, Outlook, Word, Excel, GitLab, Bitbucket, Obsidian and AI chat. Drafting alone never authorises a copy.
 ---
 
 # Formatted copy
@@ -9,7 +9,7 @@ Copy only when the user explicitly requests a clipboard change. A request
 for copyable text, a Jira comment draft or a page review alone stays in
 chat. Never post, submit or edit the destination. Never read the clipboard,
 inspect client histories, upload content or change clipboard settings.
-Windows history and sync may retain copies. Exclude secrets and respect data
+Clipboard history and sync may retain copies. Exclude secrets and respect data
 boundaries. If scope or permission is unclear, clarify before copying.
 
 Use the original answer or requested draft from this conversation. Preserve
@@ -67,8 +67,8 @@ AGENTBOT_DRAFT_4791
 ```
 
 Report success only after exit zero from the actual copy. Tell the user
-to paste with Ctrl+V and check the result before submitting. The receiving
+to paste with Ctrl+V, or Cmd+V on a Mac, and check the result before submitting. The receiving
 editor decides which formatting survives. On missing Agentbot, unavailable
-interop or blocked clipboard access, say the copy was not confirmed. Offer a
+WSL interop or blocked clipboard access, say the copy was not confirmed. Offer a
 clean Markdown block or the exact local retry command. Never silently switch
 to a plain-text clipboard write or a direct service integration.

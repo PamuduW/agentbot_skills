@@ -55,7 +55,7 @@ class CheckTests(CheckCase):
                 self.assertEqual(helper.shell_check(b"")["reason"], "shellcheck_timeout")
 
     @unittest.skipUnless(
-        shutil.which("shellcheck", path=os.defpath + ":/usr/local/bin"), "no system ShellCheck"
+        shutil.which("shellcheck", path=helper.TOOL_PATH), "no system ShellCheck"
     )
     def test_shell_ignores_project_settings_and_never_executes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -67,6 +67,19 @@ class CheckTests(CheckCase):
             self.assertFalse(marker.exists())
             self.assertIn({"rule": "SC2154", "line": 3, "column": 7}, result["findings"])
             self.run_check("shell", b"#!/bin/sh\nexit 0\n", 0)
+            accented = "#!/bin/sh\n# caf\u00e9 \u2713\necho $caf\n".encode()
+            self.run_check("shell", accented, 1)
+
+    def test_homebrew_is_searched_only_on_a_mac(self):
+        def tool_path(platform):
+            spec = importlib.util.spec_from_file_location("check_there", SCRIPT)
+            there = importlib.util.module_from_spec(spec)
+            with patch.object(sys, "platform", platform):
+                spec.loader.exec_module(there)
+            return there.TOOL_PATH.split(":")
+
+        self.assertIn("/opt/homebrew/bin", tool_path("darwin"))
+        self.assertNotIn("/opt/homebrew/bin", tool_path("linux"))
 
 
 @unittest.skipUnless(importlib.util.find_spec("yaml"), "no PyYAML")
